@@ -12,5 +12,5 @@ return [
     'from_email' => trim(getenv('SMTP_FROM_EMAIL') ?: (getenv('SMTP_USERNAME') ?: 'oculto')),
     'from_name'  => getenv('SMTP_FROM_NAME') ?: 'Portal CEEP - Recuperação de Senha',
     // Ex.: https://seudominio.com.br/portal  |  Local: http://localhost/Site
-    'base_url'   => rtrim(trim(getenv('PORTAL_BASE_URL') ?: 'http://10.0.11.217/esqueci_senha.html'), '/'),
+    'base_url'   => rtrim(trim(getenv('PORTAL_BASE_URL') ?: 'http://chrometec.ceep.plg/esqueci_senha.html'), '/'),
 ];

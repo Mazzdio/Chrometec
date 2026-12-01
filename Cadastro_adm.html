@@ -243,8 +243,6 @@
   </main>
 
   <script>
-    const SERVIDOR_URL = "http://10.0.11.217";
-
     const form = document.getElementById("registration-form");
     const formContainer = document.getElementById("form-container");
     const successCard = document.getElementById("success-card");
@@ -323,11 +321,8 @@
         const submitBtn = document.getElementById("btn-submit") || form.querySelector('button[type="submit"]');
         if (submitBtn) submitBtn.disabled = true;
 
-        const urlDestino = window.location.hostname === "10.0.11.217"
-          ? "cadastro_adm.php"
-          : `${SERVIDOR_URL}/cadastro_adm.php`;
-
-        fetch(urlDestino, {
+        // Usa a mesma origem da página para evitar CORS entre hostname e IP.
+        fetch("cadastro_adm.php", {
           method: "POST",
           body: formData
         })
@@ -352,7 +347,7 @@
           }
         })
         .catch(err => {
-          errorMessage.textContent = "Erro ao conectar ao servidor (10.0.11.217): " + err.message;
+          errorMessage.textContent = "Erro ao conectar ao servidor: " + err.message;
           errorMessage.classList.remove("hidden");
           if (submitBtn) submitBtn.disabled = false;
         });

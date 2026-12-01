@@ -157,8 +157,6 @@
   </main>
 
   <script>
-    const SERVIDOR_URL = "http://10.0.11.217";
-
     const form = document.getElementById("login-form");
     const registrationInput = document.getElementById("registration");
     const passwordInput = document.getElementById("password");
@@ -204,11 +202,8 @@
           submitBtn.querySelector("span").textContent = "Autenticando...";
         }
 
-        const urlDestino = window.location.hostname === "10.0.11.217"
-          ? "login.php"
-          : `${SERVIDOR_URL}/login.php`;
-
-        fetch(urlDestino, {
+        // Requisição na mesma origem: funciona tanto pelo IP quanto pelo hostname.
+        fetch("login.php", {
           method: "POST",
           body: formData
         })
@@ -233,7 +228,7 @@
           }
         })
         .catch(err => {
-          errorMessage.textContent = "Erro ao conectar ao servidor (10.0.11.217): " + err.message;
+          errorMessage.textContent = "Erro ao conectar ao servidor: " + err.message;
           errorMessage.classList.remove("hidden");
           if (submitBtn) {
             submitBtn.disabled = false;
